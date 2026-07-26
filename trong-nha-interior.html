@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nội Thất Trọng Nhã | Kiến tạo không gian sống đẳng cấp</title>
+<meta name="description" content="Nội Thất Trọng Nhã - Thiết kế và thi công nội thất cao cấp cho phòng khách, phòng ngủ, phòng bếp, văn phòng, chung cư và biệt thự. Sang trọng, tinh tế, đẳng cấp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --primary:#8B5E3C;
+    --primary-dark:#6b4830;
+    --secondary:#D4B483;
+    --bg:#F8F7F5;
+    --white:#ffffff;
+    --text:#222222;
+    --muted:#6b6560;
+    --accent:#B88A44;
+    --line:rgba(139,94,60,.14);
+    --shadow: 0 30px 60px -20px rgba(34,20,8,.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    overflow-x:hidden;
+    cursor:default;
+  }
+  h1,h2,h3,h4,.font-display{font-family:'Playfair Display', serif;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{display:block; max-width:100%;}
+  .container{width:100%; max-width:1280px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--secondary); color:var(--primary-dark);}
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--secondary); border-radius:10px;}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Loader ---------- */
+  #loader{
+    position:fixed; inset:0; z-index:9999;
+    background:var(--primary-dark);
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:18px;
+  }
+  #loader .mark{
+    font-family:'Playfair Display', serif;
+    color:var(--secondary);
+    font-size:15px; letter-spacing:.5em; text-transform:uppercase;
+    opacity:.9;
+  }
+  #loader .rule{width:1px; height:46px; background:linear-gradient(var(--secondary), transparent); animation:growLine 1.4s ease-in-out infinite;}
+  @keyframes growLine{0%{transform:scaleY(0); transform-origin:top;}50%{transform:scaleY(1); transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  /* ---------- Scroll progress ---------- */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--secondary));
+    z-index:9000;
+  }
+
+  /* ---------- Cursor ---------- */
+  .cursor-dot{
+    position:fixed; top:0; left:0; width:8px; height:8px; border-radius:50%;
+    background:var(--accent); pointer-events:none; z-index:9998;
+    transform:translate(-50%,-50%); transition:opacity .3s;
+  }
+  .cursor-ring{
+    position:fixed; top:0; left:0; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--secondary); pointer-events:none; z-index:9998;
+    transform:translate(-50%,-50%); transition:width .25s,height .25s,opacity .3s,border-color .25s,background .25s;
+  }
+  .cursor-ring.grow{width:64px; height:64px; background:rgba(212,180,131,.14); border-color:var(--accent);}
+  @media (hover:none){ .cursor-dot,.cursor-ring{display:none;} }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed; top:0; left:0; width:100%; z-index:900;
+    padding:28px 0; transition:padding .45s ease, background .45s ease, box-shadow .45s ease, backdrop-filter .45s ease;
+  }
+  header .container{display:flex; align-items:center; justify-content:space-between;}
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(248,247,245,.72);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    box-shadow:0 10px 30px -20px rgba(34,20,8,.35);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:'Playfair Display',serif; font-weight:700; font-size:24px; letter-spacing:.03em; color:var(--white); transition:color .45s;}
+  .logo span{color:var(--secondary);}
+  header.scrolled .logo{color:var(--primary-dark);}
+  nav.main-nav{display:flex; gap:38px;}
+  nav.main-nav a{
+    font-size:13.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:500;
+    color:rgba(255,255,255,.88); position:relative; padding:4px 0; transition:color .4s;
+  }
+  header.scrolled nav.main-nav a{color:var(--text);}
+  nav.main-nav a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:1px; background:var(--accent);
+    transition:width .35s ease;
+  }
+  nav.main-nav a:hover::after{width:100%;}
+  .header-actions{display:flex; align-items:center; gap:20px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:14px 30px;
+    font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
+    border-radius:2px; position:relative; overflow:hidden; cursor:pointer; border:1px solid transparent;
+    transition:transform .35s ease, box-shadow .35s ease, background .4s, color .4s, border-color .4s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--primary); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 16px 30px -12px rgba(139,94,60,.55); background:var(--primary-dark);}
+  .btn-outline{border-color:rgba(255,255,255,.55); color:#fff;}
+  header.scrolled .btn-outline{border-color:var(--primary); color:var(--primary);}
+  .btn-outline:hover{background:rgba(255,255,255,.12);}
+  header.scrolled .btn-outline:hover{background:rgba(139,94,60,.08);}
+  .btn .ripple{position:absolute; border-radius:50%; background:rgba(255,255,255,.5); transform:scale(0); animation:rip .6s ease-out;}
+  @keyframes rip{to{transform:scale(4); opacity:0;}}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer;}
+  .burger span{width:24px; height:1.5px; background:#fff; transition:.4s;}
+  header.scrolled .burger span{background:var(--text);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; height:100svh; min-height:640px; width:100%; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  .hero-bg{
+    position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80');
+    background-size:cover; background-position:center; will-change:transform; transform:scale(1.12);
+  }
+  .hero-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,14,8,.55) 0%, rgba(20,14,8,.35) 45%, rgba(20,14,8,.75) 100%);
+  }
+  .hero-content{position:relative; z-index:2; color:#fff; padding:0 24px; max-width:900px;}
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:14px; font-size:13px; letter-spacing:.35em; text-transform:uppercase;
+    color:var(--secondary); margin-bottom:26px; opacity:0;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after{content:''; width:34px; height:1px; background:var(--secondary);}
+  .hero h1{
+    font-size:clamp(44px,7vw,96px); font-weight:800; line-height:1.05; letter-spacing:-.01em;
+    opacity:0;
+  }
+  .hero h1 em{font-style:italic; font-weight:500; color:var(--secondary);}
+  .hero p.sub{
+    margin:26px auto 44px; max-width:560px; font-size:clamp(15px,1.6vw,18px); font-weight:300;
+    color:rgba(255,255,255,.85); line-height:1.75; opacity:0;
+  }
+  .hero-ctas{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; opacity:0;}
+  .btn-ghost-white{
+    padding:16px 34px; border:1px solid rgba(255,255,255,.6); color:#fff;
+    font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; border-radius:2px;
+    transition:.35s;
+  }
+  .btn-ghost-white:hover{background:#fff; color:var(--primary-dark); transform:translateY(-2px);}
+  .hero-scroll{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:2;
+    display:flex; flex-direction:column; align-items:center; gap:10px; color:rgba(255,255,255,.75);
+    font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  }
+  .hero-scroll .line{width:1px; height:48px; background:rgba(255,255,255,.4); position:relative; overflow:hidden;}
+  .hero-scroll .line::after{content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--secondary); animation:scrollLine 2s ease-in-out infinite;}
+  @keyframes scrollLine{0%{top:-100%;}50%{top:0%;}100%{top:100%;}}
+
+  /* ---------- Section basics ---------- */
+  section{position:relative;}
+  .section-pad{padding:130px 0;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:14px; font-size:12.5px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--accent); font-weight:600; margin-bottom:20px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--accent);}
+  .section-title{font-size:clamp(30px,4vw,50px); font-weight:700; line-height:1.15; color:var(--primary-dark);}
+  .section-title em{font-style:italic; color:var(--accent); font-weight:500;}
+  .section-desc{margin-top:20px; max-width:560px; color:var(--muted); font-size:15.5px; line-height:1.9; font-weight:300;}
+  .reveal{opacity:0; transform:translateY(46px);}
+  .reveal-img{opacity:0; clip-path:inset(0 0 100% 0);}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;}
+  .about-imgwrap{position:relative;}
+  .about-imgwrap .frame{
+    position:absolute; top:-24px; left:-24px; width:100%; height:100%; border:1px solid var(--secondary); z-index:0;
+  }
+  .about-imgwrap img{position:relative; z-index:1; width:100%; height:560px; object-fit:cover; box-shadow:var(--shadow);}
+  .about-badge{
+    position:absolute; z-index:2; bottom:-30px; right:-30px; background:var(--primary); color:#fff;
+    padding:26px 30px; text-align:center; box-shadow:var(--shadow);
+  }
+  .about-badge .num{font-family:'Playfair Display',serif; font-size:44px; font-weight:800; color:var(--secondary); line-height:1;}
+  .about-badge .lbl{font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; margin-top:8px; opacity:.85;}
+  .about-list{margin-top:34px; display:flex; flex-direction:column; gap:16px;}
+  .about-list li{display:flex; align-items:center; gap:14px; font-size:15px; color:var(--text);}
+  .about-list li .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;}
+
+  /* ---------- Product categories ---------- */
+  .cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:64px;}
+  .cat-card{
+    position:relative; height:400px; overflow:hidden; cursor:pointer; box-shadow:0 20px 45px -25px rgba(34,20,8,.3);
+    transition:transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s;
+  }
+  .cat-card:hover{transform:translateY(-10px); box-shadow:0 34px 60px -20px rgba(34,20,8,.45);}
+  .cat-card img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.8,.2,1);}
+  .cat-card:hover img{transform:scale(1.12);}
+  .cat-overlay{
+    position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,14,8,.82) 0%, rgba(20,14,8,.05) 55%);
+    display:flex; flex-direction:column; justify-content:flex-end; padding:30px;
+  }
+  .cat-overlay .no{font-size:12px; color:var(--secondary); letter-spacing:.2em; margin-bottom:8px;}
+  .cat-overlay h3{color:#fff; font-size:23px; font-weight:600;}
+  .cat-overlay .arrow{
+    margin-top:14px; width:38px; height:38px; border:1px solid rgba(255,255,255,.5); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; opacity:0; transform:translateX(-8px);
+    transition:.4s;
+  }
+  .cat-card:hover .arrow{opacity:1; transform:translateX(0);}
+
+  /* ---------- Projects masonry ---------- */
+  .masonry{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:130px; gap:22px; margin-top:64px;}
+  .masonry .item{grid-row:span 3; position:relative; overflow:hidden; cursor:pointer;}
+  .masonry .item.tall{grid-row:span 4;}
+  .masonry .item.short{grid-row:span 2;}
+  .masonry img{width:100%; height:100%; object-fit:cover; transition:transform .9s cubic-bezier(.2,.8,.2,1), filter .6s;}
+  .masonry .item:hover img{transform:scale(1.1);}
+  .m-overlay{
+    position:absolute; inset:0; background:rgba(20,14,8,0); transition:background .45s;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .masonry .item:hover .m-overlay{background:rgba(20,14,8,.55);}
+  .m-view{
+    display:flex; align-items:center; gap:10px; color:#fff; font-size:12.5px; letter-spacing:.15em; text-transform:uppercase;
+    padding:12px 24px; border:1px solid rgba(255,255,255,.7); opacity:0; transform:translateY(14px); transition:.4s;
+  }
+  .masonry .item:hover .m-view{opacity:1; transform:translateY(0);}
+  .m-tag{position:absolute; top:18px; left:18px; z-index:2; background:rgba(248,247,245,.92); color:var(--primary-dark); font-size:11px; letter-spacing:.12em; text-transform:uppercase; padding:7px 14px;}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); margin-top:64px; border:1px solid var(--line);}
+  .svc-card{background:var(--bg); padding:44px 30px; transition:background .4s, transform .4s;}
+  .svc-card:hover{background:var(--primary); transform:translateY(-6px); z-index:2; position:relative; box-shadow:0 30px 50px -20px rgba(34,20,8,.4);}
+  .svc-icon{width:52px; height:52px; margin-bottom:26px;}
+  .svc-icon svg{width:100%; height:100%; stroke:var(--primary); transition:stroke .4s;}
+  .svc-card:hover .svc-icon svg{stroke:var(--secondary);}
+  .svc-card h4{font-size:18px; font-weight:600; color:var(--primary-dark); transition:color .4s;}
+  .svc-card:hover h4{color:#fff;}
+  .svc-card p{margin-top:12px; font-size:13.5px; color:var(--muted); line-height:1.7; transition:color .4s;}
+  .svc-card:hover p{color:rgba(255,255,255,.8);}
+
+  /* ---------- Why choose us / stats ---------- */
+  .stats-wrap{
+    background:var(--primary-dark); color:#fff; padding:100px 0; position:relative; overflow:hidden;
+  }
+  .stats-wrap::before{
+    content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1800&q=60') center/cover; opacity:.08;
+  }
+  .stats-grid{position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:40px; text-align:center;}
+  .stat .num{font-family:'Playfair Display',serif; font-size:clamp(38px,4.5vw,58px); font-weight:800; color:var(--secondary); display:flex; align-items:baseline; justify-content:center; gap:4px;}
+  .stat .lbl{margin-top:10px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.75);}
+
+  /* ---------- Process ---------- */
+  .process-track{position:relative; margin-top:80px; display:grid; grid-template-columns:repeat(6,1fr); gap:20px;}
+  .process-track::before{
+    content:''; position:absolute; top:26px; left:0; right:0; height:1px; background:var(--line); z-index:0;
+  }
+  .p-step{position:relative; z-index:1; text-align:center;}
+  .p-step .circle{
+    width:54px; height:54px; border-radius:50%; background:var(--bg); border:1px solid var(--secondary); margin:0 auto 22px;
+    display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-weight:700; color:var(--primary);
+    transition:.45s;
+  }
+  .p-step:hover .circle{background:var(--primary); color:#fff; transform:scale(1.1);}
+  .p-step h5{font-size:15.5px; font-weight:600; color:var(--primary-dark);}
+  .p-step p{margin-top:8px; font-size:12.5px; color:var(--muted); line-height:1.6;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-wrap{max-width:760px; margin:64px auto 0; text-align:center; position:relative; min-height:280px;}
+  .testi-slide{position:absolute; inset:0; opacity:0; transition:opacity .7s ease; display:flex; flex-direction:column; align-items:center;}
+  .testi-slide.active{opacity:1; position:relative;}
+  .testi-stars{color:var(--accent); font-size:18px; letter-spacing:4px; margin-bottom:24px;}
+  .testi-quote{font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(19px,2.4vw,26px); line-height:1.6; color:var(--primary-dark); font-weight:500;}
+  .testi-person{margin-top:30px; display:flex; align-items:center; gap:14px;}
+  .testi-avatar{
+    width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, var(--secondary), var(--accent));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-family:'Playfair Display',serif;
+  }
+  .testi-name{font-weight:600; font-size:14.5px;}
+  .testi-role{font-size:12.5px; color:var(--muted);}
+  .testi-dots{display:flex; gap:10px; justify-content:center; margin-top:40px;}
+  .testi-dots span{width:8px; height:8px; border-radius:50%; background:var(--line); cursor:pointer; transition:.35s;}
+  .testi-dots span.active{background:var(--accent); width:26px; border-radius:5px;}
+
+  /* ---------- News ---------- */
+  .news-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:64px;}
+  .news-card{background:#fff; box-shadow:0 20px 40px -28px rgba(34,20,8,.3); overflow:hidden; transition:transform .5s, box-shadow .5s;}
+  .news-card:hover{transform:translateY(-8px); box-shadow:0 30px 55px -20px rgba(34,20,8,.4);}
+  .news-img{height:230px; overflow:hidden;}
+  .news-img img{width:100%; height:100%; object-fit:cover; transition:transform .8s;}
+  .news-card:hover .news-img img{transform:scale(1.1);}
+  .news-body{padding:28px;}
+  .news-date{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);}
+  .news-body h4{margin-top:12px; font-size:18.5px; font-weight:600; color:var(--primary-dark); line-height:1.4;}
+  .news-body p{margin-top:12px; font-size:13.5px; color:var(--muted); line-height:1.7;}
+  .news-more{margin-top:18px; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--primary); font-weight:600; display:inline-flex; align-items:center; gap:8px;}
+
+  /* ---------- CTA ---------- */
+  .cta-band{
+    position:relative; padding:120px 0; text-align:center; overflow:hidden;
+    background:linear-gradient(120deg, var(--primary) 0%, var(--accent) 50%, var(--primary-dark) 100%);
+    background-size:220% 220%; animation:gradShift 12s ease infinite;
+  }
+  @keyframes gradShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+  .cta-band h2{color:#fff; font-size:clamp(30px,4.4vw,52px); font-weight:700; max-width:760px; margin:0 auto 40px;}
+  .cta-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; margin-top:60px;}
+  .contact-form{display:flex; flex-direction:column; gap:20px;}
+  .field{position:relative;}
+  .field input, .field textarea{
+    width:100%; border:none; border-bottom:1px solid var(--line); background:transparent; padding:14px 4px;
+    font-family:'Poppins',sans-serif; font-size:14.5px; color:var(--text); outline:none; transition:border-color .35s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--accent);}
+  .field label{position:absolute; left:4px; top:14px; font-size:14.5px; color:var(--muted); pointer-events:none; transition:.25s;}
+  .field input:focus ~ label, .field input:not(:placeholder-shown) ~ label,
+  .field textarea:focus ~ label, .field textarea:not(:placeholder-shown) ~ label{
+    top:-10px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent);
+  }
+  .contact-info{display:flex; flex-direction:column; gap:26px;}
+  .info-row{display:flex; gap:18px; align-items:flex-start;}
+  .info-icon{
+    width:46px; height:46px; border-radius:50%; background:var(--white); border:1px solid var(--secondary);
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .info-icon svg{width:20px; height:20px; stroke:var(--primary);}
+  .info-row h5{font-size:14.5px; font-weight:600; color:var(--primary-dark);}
+  .info-row p{margin-top:4px; font-size:13.5px; color:var(--muted); line-height:1.7;}
+  .map-frame{margin-top:10px; width:100%; height:190px; border:0; filter:sepia(.15) saturate(1.1);}
+
+  /* ---------- Footer ---------- */
+  footer{background:#1c140d; color:rgba(255,255,255,.72); padding-top:90px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:70px; border-bottom:1px solid rgba(255,255,255,.08);}
+  .footer-logo{font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:#fff;}
+  .footer-logo span{color:var(--secondary);}
+  .footer-about{margin-top:18px; font-size:13.5px; line-height:1.9; color:rgba(255,255,255,.55); max-width:300px;}
+  .footer-social{display:flex; gap:12px; margin-top:26px;}
+  .footer-social a{
+    width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.18);
+    display:flex; align-items:center; justify-content:center; transition:.35s;
+  }
+  .footer-social a:hover{background:var(--secondary); border-color:var(--secondary);}
+  .footer-social a:hover svg{stroke:#1c140d;}
+  .footer-social svg{width:15px; height:15px; stroke:#fff; transition:.35s;}
+  .footer-col h5{font-size:13.5px; letter-spacing:.14em; text-transform:uppercase; color:#fff; margin-bottom:24px;}
+  .footer-col ul{display:flex; flex-direction:column; gap:13px;}
+  .footer-col ul a{font-size:13.5px; color:rgba(255,255,255,.6); transition:.3s;}
+  .footer-col ul a:hover{color:var(--secondary); padding-left:4px;}
+  .footer-bottom{padding:26px 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12.5px; color:rgba(255,255,255,.42);}
+
+  /* ---------- Utility reveal states set by JS ---------- */
+  .count-up{font-variant-numeric:tabular-nums;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    nav.main-nav{display:none;}
+    .header-actions .btn-outline{display:none;}
+    .burger{display:flex;}
+    .about-grid{grid-template-columns:1fr; gap:60px;}
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .masonry{grid-template-columns:repeat(2,1fr);}
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-grid{grid-template-columns:repeat(2,1fr); row-gap:50px;}
+    .process-track{grid-template-columns:repeat(3,1fr); row-gap:50px;}
+    .process-track::before{display:none;}
+    .news-grid{grid-template-columns:1fr; }
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr; row-gap:50px;}
+  }
+  @media (max-width:640px){
+    .section-pad{padding:90px 0;}
+    .cat-grid{grid-template-columns:1fr;}
+    .masonry{grid-template-columns:1fr 1fr;}
+    .svc-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .process-track{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .about-badge{right:0; bottom:-20px; padding:18px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="mark">TRỌNG NHÃ</div><div class="rule"></div></div>
+<div id="progress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="#home" class="logo">TRỌNG <span>NHÃ</span></a>
+    <nav class="main-nav">
+      <a href="#home">Trang chủ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#products">Sản phẩm</a>
+      <a href="#projects">Dự án</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#news">Tin tức</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:0876483043" class="btn btn-outline magnet">Hotline: 0876.483.043</a>
+      <a href="#contact" class="btn btn-primary magnet">Tư vấn miễn phí</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" style="position:fixed; inset:0; background:var(--primary-dark); z-index:850; display:none; flex-direction:column; align-items:center; justify-content:center; gap:34px;">
+  <a href="#home" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Trang chủ</a>
+  <a href="#about" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Giới thiệu</a>
+  <a href="#products" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Sản phẩm</a>
+  <a href="#projects" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Dự án</a>
+  <a href="#services" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Dịch vụ</a>
+  <a href="#news" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Tin tức</a>
+  <a href="#contact" class="mob-link" style="color:#fff; font-family:'Playfair Display',serif; font-size:26px;">Liên hệ</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="hEyebrow">Nội thất cao cấp &middot; Est. 2014</div>
+    <h1 id="hTitle">Nội Thất <em>Trọng Nhã</em></h1>
+    <p class="sub" id="hSub">Kiến tạo không gian sống đẳng cấp — tinh tế trong từng chi tiết, vững bền theo năm tháng.</p>
+    <div class="hero-ctas" id="hCta">
+      <a href="#projects" class="btn btn-primary magnet">Xem dự án</a>
+      <a href="#contact" class="btn-ghost-white magnet">Tư vấn miễn phí</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Cuộn xuống</span><div class="line"></div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section-pad" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-imgwrap reveal-img">
+        <div class="frame"></div>
+        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=80" alt="Không gian nội thất Trọng Nhã">
+        <div class="about-badge">
+          <div class="num count-up" data-target="10">0</div>
+          <div class="lbl">Năm kinh nghiệm</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow reveal">Về chúng tôi</div>
+        <h2 class="section-title reveal">Đẳng cấp được <em>kiến tạo</em><br>từ sự tinh tế</h2>
+        <p class="section-desc reveal">Trọng Nhã theo đuổi triết lý thiết kế tối giản mà sang trọng — nơi từng đường nét, chất liệu và ánh sáng được cân chỉnh tỉ mỉ để tôn vinh phong cách sống của gia chủ. Chúng tôi đồng hành cùng khách hàng từ ý tưởng đến bàn giao, biến mọi không gian thành một tác phẩm sống.</p>
+        <ul class="about-list reveal">
+          <li><span class="dot"></span> Đội ngũ kiến trúc sư &amp; nghệ nhân giàu kinh nghiệm</li>
+          <li><span class="dot"></span> Vật liệu nhập khẩu, bảo hành dài hạn</li>
+          <li><span class="dot"></span> Quy trình minh bạch, bàn giao đúng tiến độ</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary reveal" style="margin-top:38px;">Liên hệ tư vấn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCT CATEGORIES ================= -->
+<section class="section-pad" id="products" style="background:var(--white);">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Danh mục sản phẩm</div>
+      <h2 class="section-title reveal">Nội thất cho <em>mọi không gian</em></h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Nội thất phòng khách">
+        <div class="cat-overlay"><div class="no">01</div><h3>Phòng khách</h3><div class="arrow">→</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80" alt="Nội thất phòng ngủ">
+        <div class="cat-overlay"><div class="no">02</div><h3>Phòng ngủ</h3><div class="arrow">→</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=900&q=80" alt="Nội thất phòng bếp">
+        <div class="cat-overlay"><div class="no">03</div><h3>Phòng bếp</h3><div class="arrow">→</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80" alt="Nội thất văn phòng">
+        <div class="cat-overlay"><div class="no">04</div><h3>Văn phòng</h3><div class="arrow">→</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Nội thất chung cư">
+        <div class="cat-overlay"><div class="no">05</div><h3>Chung cư</h3><div class="arrow">→</div></div>
+      </div>
+      <div class="cat-card reveal">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80" alt="Nội thất biệt thự">
+        <div class="cat-overlay"><div class="no">06</div><h3>Biệt thự</h3><div class="arrow">→</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section-pad" id="projects">
+  <div class="container">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="eyebrow reveal">Dự án nổi bật</div>
+        <h2 class="section-title reveal">Những công trình <em>tiêu biểu</em></h2>
+      </div>
+      <a href="#contact" class="btn btn-primary reveal">Xem tất cả dự án</a>
+    </div>
+    <div class="masonry">
+      <div class="item tall reveal-img"><span class="m-tag">Biệt thự</span>
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Dự án biệt thự">
+        <div class="m-overlay"><div class="m-view">Xem chi tiết</div></div>
+      </div>
+      <div class="item short reveal-img"><span class="m-tag">Chung cư</span>
+        <img src="https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?auto=format&fit=crop&w=900&q=80" alt="Dự án chung cư">
+        <div class="m-overlay"><div class="m-view">Xem chi tiết</div></div>
+      </div>
+      <div class="item reveal-img"><span class="m-tag">Phòng khách</span>
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" alt="Dự án phòng khách">
+        <div class="m-overlay"><div class="m-view">Xem chi tiết</div></div>
+      </div>
+      <div class="item tall reveal-img"><span class="m-tag">Văn phòng</span>
+        <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=900&q=80" alt="Dự án văn phòng">
+        <div class="m-overlay"><div class="m-view">Xem chi tiết</div></div>
+      </div>
+      <div class="item short reveal-img"><span class="m-tag">Phòng ngủ</span>
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" alt="Dự án phòng ngủ">
+        <div class="m-overlay"><div class="m-view">Xem chi tiết</div></div>
+      </div>
+      <div class="item reveal-img"><span class="m-tag">Phòng bếp</span>
+        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=80" alt="Dự án phòng bếp">
+        <div class="m-overlay"><div class="m-view">Xem chi tiết</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section-pad" id="services" style="background:var(--white);">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Dịch vụ của chúng tôi</div>
+      <h2 class="section-title reveal">Đồng hành <em>trọn vẹn</em> hành trình</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h4>Thiết kế nội thất</h4>
+        <p>Kiến tạo bản vẽ 3D và concept riêng biệt cho từng không gian sống.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3-8.4 8.4a2 2 0 0 0 0 2.9l.1.1a2 2 0 0 0 2.9 0l8.4-8.4"/><path d="m18 3 3 3-3 3-3-3 3-3Z"/><path d="M6 15 3 21l6-3"/></svg></div>
+        <h4>Thi công trọn gói</h4>
+        <p>Đội ngũ nghệ nhân thi công chuẩn kỹ thuật, giám sát chặt chẽ tiến độ.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h4>Tư vấn miễn phí</h4>
+        <p>Lắng nghe và tư vấn giải pháp tối ưu cho ngân sách, phong cách của bạn.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></div>
+        <h4>Cải tạo không gian</h4>
+        <p>Tái thiết kế và làm mới không gian cũ theo phong cách hiện đại.</p>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h4>Bảo hành dài hạn</h4>
+        <p>Cam kết bảo hành và chăm sóc hậu mãi tận tâm sau bàn giao.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-wrap">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span class="count-up" data-target="500">0</span>+</div><div class="lbl">Khách hàng</div></div>
+      <div class="stat reveal"><div class="num"><span class="count-up" data-target="300">0</span>+</div><div class="lbl">Dự án hoàn thành</div></div>
+      <div class="stat reveal"><div class="num"><span class="count-up" data-target="10">0</span>+</div><div class="lbl">Năm kinh nghiệm</div></div>
+      <div class="stat reveal"><div class="num"><span class="count-up" data-target="98">0</span>%</div><div class="lbl">Khách hàng hài lòng</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Quy trình làm việc</div>
+      <h2 class="section-title reveal">Từ ý tưởng đến <em>hiện thực</em></h2>
+    </div>
+    <div class="process-track">
+      <div class="p-step reveal"><div class="circle">01</div><h5>Tiếp nhận</h5><p>Ghi nhận nhu cầu &amp; mong muốn</p></div>
+      <div class="p-step reveal"><div class="circle">02</div><h5>Khảo sát</h5><p>Đo đạc thực tế mặt bằng</p></div>
+      <div class="p-step reveal"><div class="circle">03</div><h5>Thiết kế</h5><p>Lên concept &amp; bản vẽ 3D</p></div>
+      <div class="p-step reveal"><div class="circle">04</div><h5>Báo giá</h5><p>Dự toán minh bạch, rõ ràng</p></div>
+      <div class="p-step reveal"><div class="circle">05</div><h5>Thi công</h5><p>Sản xuất &amp; lắp đặt chuẩn kỹ thuật</p></div>
+      <div class="p-step reveal"><div class="circle">06</div><h5>Bàn giao</h5><p>Nghiệm thu &amp; bảo hành dài hạn</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section-pad" id="testimonials">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Khách hàng nói gì</div>
+      <h2 class="section-title reveal">Niềm tin từ <em>khách hàng</em></h2>
+    </div>
+    <div class="testi-wrap">
+      <div class="testi-slide active">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Trọng Nhã đã biến căn hộ của gia đình tôi thành một không gian sang trọng vượt ngoài mong đợi. Từng chi tiết đều được chăm chút tỉ mỉ."</p>
+        <div class="testi-person"><div class="testi-avatar">A</div><div><div class="testi-name">Chị Minh Anh</div><div class="testi-role">Chủ căn hộ Vinhomes</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Đội ngũ chuyên nghiệp, tiến độ thi công đúng cam kết. Biệt thự của tôi giờ đây thật sự đẳng cấp và tinh tế."</p>
+        <div class="testi-person"><div class="testi-avatar">H</div><div><div class="testi-name">Anh Hoàng Long</div><div class="testi-role">Chủ biệt thự Thảo Điền</div></div></div>
+      </div>
+      <div class="testi-slide">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Không gian văn phòng được thiết kế vừa hiện đại vừa ấm cúng, nhân viên ai cũng yêu thích nơi làm việc mới."</p>
+        <div class="testi-person"><div class="testi-avatar">T</div><div><div class="testi-name">Chị Thu Trang</div><div class="testi-role">Giám đốc điều hành</div></div></div>
+      </div>
+      <div class="testi-dots">
+        <span class="active" data-i="0"></span><span data-i="1"></span><span data-i="2"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="section-pad" id="news" style="background:var(--white);">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Tin tức &amp; Cảm hứng</div>
+      <h2 class="section-title reveal">Xu hướng nội thất <em>2026</em></h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="Xu hướng nội thất tối giản"></div>
+        <div class="news-body">
+          <div class="news-date">12 Tháng 7, 2026</div>
+          <h4>Xu hướng nội thất tối giản lên ngôi năm 2026</h4>
+          <p>Khám phá cách phối hợp chất liệu tự nhiên và đường nét tinh gọn cho không gian sống hiện đại.</p>
+          <a href="#" class="news-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-img"><img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=700&q=80" alt="Chất liệu gỗ tự nhiên"></div>
+        <div class="news-body">
+          <div class="news-date">28 Tháng 6, 2026</div>
+          <h4>Vẻ đẹp bền vững của gỗ tự nhiên trong nội thất cao cấp</h4>
+          <p>Tại sao chất liệu gỗ luôn là lựa chọn hàng đầu cho những không gian sang trọng, ấm cúng.</p>
+          <a href="#" class="news-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-img"><img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=700&q=80" alt="Ánh sáng trong thiết kế"></div>
+        <div class="news-body">
+          <div class="news-date">15 Tháng 6, 2026</div>
+          <h4>Nghệ thuật sử dụng ánh sáng trong thiết kế nội thất</h4>
+          <p>Ánh sáng là yếu tố then chốt tạo nên chiều sâu và cảm xúc cho mọi không gian sống.</p>
+          <a href="#" class="news-more">Đọc thêm →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="cta-band">
+  <div class="container">
+    <h2 class="reveal">Bạn đã sẵn sàng sở hữu không gian sống trong mơ?</h2>
+    <div class="cta-actions reveal">
+      <a href="tel:0876483043" class="btn" style="background:#fff; color:var(--primary-dark);">Liên hệ ngay: 0876.483.043</a>
+      <a href="#contact" class="btn-ghost-white">Nhận báo giá</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section-pad" id="contact">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="eyebrow reveal" style="justify-content:center;">Liên hệ</div>
+      <h2 class="section-title reveal">Kết nối cùng <em>Trọng Nhã</em></h2>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form reveal" onsubmit="event.preventDefault(); this.querySelector('.form-msg').style.opacity=1;">
+        <div class="field"><input type="text" placeholder=" " required><label>Họ và tên</label></div>
+        <div class="field"><input type="tel" placeholder=" " required><label>Số điện thoại</label></div>
+        <div class="field"><input type="email" placeholder=" "><label>Email</label></div>
+        <div class="field"><textarea rows="4" placeholder=" "></textarea><label>Nội dung cần tư vấn</label></div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start; margin-top:10px;">Gửi yêu cầu tư vấn</button>
+        <p class="form-msg" style="opacity:0; transition:.4s; font-size:13px; color:var(--accent);">Cảm ơn bạn! Chúng tôi sẽ liên hệ trong thời gian sớm nhất.</p>
+      </form>
+      <div class="reveal">
+        <div class="contact-info">
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><h5>Địa chỉ showroom</h5><p>Số 88 Đường Nguyễn Trãi, Quận 1, TP. Hồ Chí Minh</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M22 6.5 12 13 2 6.5"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+            <div><h5>Email</h5><p>info@trongnhainterior.vn</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg></div>
+            <div><h5>Hotline / Zalo</h5><p>0876.483.043</p></div>
+          </div>
+          <iframe class="map-frame" loading="lazy" src="https://www.google.com/maps?q=Ho%20Chi%20Minh%20City&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">TRỌNG <span>NHÃ</span></div>
+        <p class="footer-about">Kiến tạo không gian sống đẳng cấp — tinh tế trong từng chi tiết. Đồng hành cùng bạn xây dựng tổ ấm mơ ước.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+          <a href="#" aria-label="Zalo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 15V9h2.5M8 12h2M14 9h2.5v6M14 12h2.5"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M16 3v10.5a3.5 3.5 0 1 1-3-3.46V7a6 6 0 1 0 6 6V8.5A5.5 5.5 0 0 0 22 4"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Menu</h5>
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#products">Sản phẩm</a></li>
+          <li><a href="#projects">Dự án</a></li>
+          <li><a href="#services">Dịch vụ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Sản phẩm</h5>
+        <ul>
+          <li><a href="#products">Phòng khách</a></li>
+          <li><a href="#products">Phòng ngủ</a></li>
+          <li><a href="#products">Phòng bếp</a></li>
+          <li><a href="#products">Văn phòng</a></li>
+          <li><a href="#products">Biệt thự</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Liên hệ</h5>
+        <ul>
+          <li>Số 88 Nguyễn Trãi, Q.1, TP.HCM</li>
+          <li>info@trongnhainterior.vn</li>
+          <li>Hotline: 0876.483.043</li>
+          <li>Zalo: 0876.483.043</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nội Thất Trọng Nhã. Bảo lưu mọi quyền.</span>
+      <span>Thiết kế bởi Trọng Nhã Studio</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Loader ---------- */
+window.addEventListener('load', ()=>{
+  gsap.to('#loader', {opacity:0, duration:.7, delay:.4, ease:'power2.out', onComplete:()=>{
+    document.getElementById('loader').style.display='none';
+    playHero();
+  }, onStart:()=>{ document.getElementById('loader').style.pointerEvents='none'; }});
+});
+
+function playHero(){
+  const tl = gsap.timeline();
+  tl.to('#hEyebrow',{opacity:1,y:0,duration:.7,ease:'power3.out'},0)
+    .fromTo('#hTitle',{opacity:0,y:40},{opacity:1,y:0,duration:1,ease:'power3.out'},.15)
+    .fromTo('#hSub',{opacity:0,y:30},{opacity:1,y:0,duration:.9,ease:'power3.out'},.4)
+    .fromTo('#hCta',{opacity:0,y:24},{opacity:1,y:0,duration:.8,ease:'power3.out'},.6)
+    .fromTo('#heroBg',{scale:1.12},{scale:1,duration:1.8,ease:'power2.out'},0);
+}
+// fallback in case load event delayed by images
+setTimeout(()=>{ if(getComputedStyle(document.getElementById('loader')).display!=='none'){} },4000);
+
+/* ---------- Scroll progress + header state ---------- */
+const header = document.getElementById('siteHeader');
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', ()=>{
+  const st = window.scrollY;
+  header.classList.toggle('scrolled', st>60);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (st/h*100)+'%';
+}, {passive:true});
+
+/* ---------- Hero parallax ---------- */
+gsap.to('#heroBg', {
+  yPercent:18, ease:'none',
+  scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}
+});
+
+/* ---------- Custom cursor ---------- */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0, rx=0, ry=0;
+window.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+});
+(function loop(){ rx+=(mx-rx)*.15; ry+=(my-ry)*.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a, button, .cat-card, .masonry .item, .testi-dots span').forEach(el=>{
+  el.addEventListener('mouseenter', ()=>ring.classList.add('grow'));
+  el.addEventListener('mouseleave', ()=>ring.classList.remove('grow'));
+});
+
+/* ---------- Button ripple ---------- */
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('click', function(e){
+    const r = document.createElement('span');
+    r.className='ripple';
+    const rect = this.getBoundingClientRect();
+    r.style.left = (e.clientX-rect.left)+'px';
+    r.style.top = (e.clientY-rect.top)+'px';
+    this.appendChild(r);
+    setTimeout(()=>r.remove(),650);
+  });
+});
+
+/* ---------- Reveal on scroll ---------- */
+gsap.utils.toArray('.reveal').forEach((el,i)=>{
+  gsap.to(el, {
+    opacity:1, y:0, duration:.9, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 88%'}
+  });
+});
+gsap.utils.toArray('.reveal-img').forEach(el=>{
+  gsap.to(el, {
+    opacity:1, clipPath:'inset(0 0 0% 0)', duration:1.1, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 85%'}
+  });
+});
+
+/* ---------- Count up ---------- */
+document.querySelectorAll('.count-up').forEach(el=>{
+  const target = +el.getAttribute('data-target');
+  ScrollTrigger.create({
+    trigger:el, start:'top 90%', once:true,
+    onEnter:()=>{
+      let obj={val:0};
+      gsap.to(obj, {val:target, duration:2, ease:'power1.out', onUpdate:()=>{ el.textContent = Math.floor(obj.val); }});
+    }
+  });
+});
+
+/* ---------- Cat card zoom on scroll (subtle) ---------- */
+gsap.utils.toArray('.cat-card img, .masonry img').forEach(img=>{
+  gsap.fromTo(img, {scale:1.16}, {
+    scale:1, ease:'none',
+    scrollTrigger:{trigger:img, start:'top bottom', end:'top 40%', scrub:true}
+  });
+});
+
+/* ---------- Testimonial slider ---------- */
+const slides = document.querySelectorAll('.testi-slide');
+const dots = document.querySelectorAll('.testi-dots span');
+let ti = 0;
+function showSlide(i){
+  slides.forEach(s=>s.classList.remove('active'));
+  dots.forEach(d=>d.classList.remove('active'));
+  slides[i].classList.add('active');
+  dots[i].classList.add('active');
+  ti = i;
+}
+dots.forEach(d=>d.addEventListener('click', ()=>showSlide(+d.dataset.i)));
+setInterval(()=>{ showSlide((ti+1)%slides.length); }, 5000);
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', ()=>{
+  const open = mobileMenu.style.display==='flex';
+  mobileMenu.style.display = open ? 'none' : 'flex';
+});
+document.querySelectorAll('.mob-link').forEach(a=>a.addEventListener('click', ()=>{ mobileMenu.style.display='none'; }));
+
+/* ---------- Magnetic buttons ---------- */
+document.querySelectorAll('.magnet').forEach(btn=>{
+  btn.addEventListener('mousemove', e=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    gsap.to(btn, {x:x*0.18, y:y*0.35, duration:.4, ease:'power2.out'});
+  });
+  btn.addEventListener('mouseleave', ()=>{ gsap.to(btn, {x:0,y:0,duration:.5,ease:'elastic.out(1,.4)'}); });
+});
+</script>
+</body>
+</html>
